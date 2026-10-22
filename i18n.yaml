@@ -1,0 +1,9 @@
+# Registry display text in the platform's other locales.
+#
+# The base fields -- SKILL.md's `description` and cerase.json's -- are the SOURCE
+# locale and are English; package_translations forbids a row for it, so this file
+# can only ever hold the others. It is registry metadata: the seeder keeps it out
+# of the bundle that ships to the agent.
+it:
+  display_name: "Posta in Gmail"
+  description: "Usa ogni volta che crei, correggi o invii una mail nella casella Gmail della persona: una nuova bozza, una risposta tenuta come bozza o inviata, una correzione che la persona chiede su una bozza già fatta, o una richiesta su come deve apparire la sua posta (un carattere, un colore, un elenco, un evidenziato). Scrive la mail in HTML che Gmail mostra come richiesto, tiene una risposta nella sua conversazione e applica una correzione alla stessa bozza con update_draft invece di crearne una seconda. Ogni bozza, aggiornamento e invio attende l'approvazione della persona. Uno stile che la persona vuole per tutta la sua posta viene salvato come sua preferenza solo quando chiede di tenerlo, e si applica alla sua posta successiva."

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "namespace": "studio.guidance",
+  "name": "gmail-writing",
+  "type": "skill",
+  "display_name": "Gmail writing",
+  "description": "Use whenever you create, correct or send a mail in the person's Gmail: a new draft, a reply kept as a draft or sent, a correction the person asks for on a draft already made, or a request about how their mail should look (a font, a colour, a list, a highlight). It writes the mail as HTML that Gmail shows as asked, keeps a reply in its conversation, and applies a correction to the same draft with update_draft instead of creating a second one. Every draft, update and send waits for the person's approval. A style the person wants for all their mail is saved as their preference only when they ask for it to be kept, and is applied to their later mail.",
+  "license": "MIT"
+}
