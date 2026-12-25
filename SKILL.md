@@ -1,6 +1,6 @@
 ---
 name: gmail-writing
-description: "Use whenever you create, correct or send a mail in the person's Gmail: a new draft, a reply kept as a draft or sent, a correction the person asks for on a draft already made, or a request about how their mail should look (a font, a colour, a list, a highlight). It writes the mail as HTML that Gmail shows as asked, keeps a reply in its conversation, and applies a correction to the same draft with update_draft instead of creating a second one. Every draft, update and send waits for the person's approval. A style the person wants for all their mail is saved as their preference only when they ask for it to be kept, and is applied to their later mail."
+description: "Use whenever you create, correct or send a mail in the person's Gmail: a new draft, a reply kept as a draft or sent, a correction the person asks for on a draft already made, or a request about how their mail should look (a font, a colour, a list, a highlight). It writes the mail as HTML that Gmail shows as asked, keeps a reply in its conversation, and applies a correction to the same draft with update_draft instead of creating a second one. A new draft is created at once, while every update and send waits for the person's approval. A style the person wants for all their mail is saved as their preference only when they ask for it to be kept, and is applied to their later mail."
 ---
 
 # Writing mail in Gmail
@@ -34,7 +34,7 @@ Worked examples of each are in `reference.md`, in this skill's folder.
 - A reply kept as a draft: `gmail.draft_email` with the conversation's `threadId` and the mail's Message-ID as `inReplyTo`, both read with `gmail.read_email`, so the draft opens inside the conversation in Gmail. The exact call is in `reference.md`.
 - A new mail sent at once, only when the person asks to send rather than draft: `gmail.send_email`, with the same fields as `draft_email`.
 
-Each call asks the person's approval in the platform: that approval is their confirmation, so do not ask it again in the chat.
+A new draft is created at once. Sending a mail or a reply asks the person's approval in the platform: that approval is their confirmation, so do not ask it again in the chat.
 
 ## A correction is an update of the same draft
 
@@ -43,8 +43,8 @@ When the person asks to change a draft you made, or one they name, update THAT d
 - The update replaces the whole draft, so give the complete mail again, with the correction applied and everything else as it was.
 - A reply draft stays in its conversation: the update keeps its thread and the mail it answers.
 - The draft ID is the one `draft_email` answered. When you no longer have it, find the draft with `gmail.list_drafts` by its subject and recipients, and read it with `gmail.get_draft` before updating it.
-- Never create a new draft to correct one: the person would find two drafts in Gmail and approve the same mail twice. If a second draft was made anyway, offer to delete the older one with `gmail.delete_draft`, and delete it only on their yes.
-- Each correction asks approval again; say in one line what changed.
+- Never create a new draft to correct one: the person would find two drafts in Gmail. If a second draft was made anyway, offer to delete the older one with `gmail.delete_draft`, and delete it only on their yes.
+- Each correction asks approval; say in one line what changed.
 
 ## The person's style
 
